@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+_tmp/
+nativo/*.dll
+# Datos de uso: nunca al repositorio
+sesiones/
+logs/
+*.jsonl

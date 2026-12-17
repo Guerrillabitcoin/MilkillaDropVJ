@@ -4,18 +4,47 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
-    <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
     <AssemblyName>MilkillaDropVJ</AssemblyName>
     <RootNamespace>MilkillaDropVJ</RootNamespace>
-    <Product>Milkilla Drop VJ</Product>
-    <AssemblyTitle>Milkilla Drop VJ</AssemblyTitle>
+    <Version>0.3.0</Version>
+    <ApplicationIcon>Assets\milkilla.ico</ApplicationIcon>
+    <Product>Milkilla VJ - biblioteca + barras live</Product>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);SPOUT_NETCORE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NAudio" Version="2.2.1" />
-    <PackageReference Include="DryWetMidi" Version="7.2.0" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Spout.NETCore" Version="2.7.17" />
+    <!-- t100: captura del audio del PC (loopback WASAPI) para el reloj musical. MIT. -->
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <!-- t107: mezcla de decks en la GPU (Direct3D 11). MIT. -->
+    <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.6.2" />
   </ItemGroup>
+
+  <!-- t97: logo Milkilla VJ -->
+  <ItemGroup>
+    <Resource Include="Assets\milkilla.ico" />
+    <Resource Include="Assets\milkilla-mark.png" />
+    <Content Include="Assets\milkilla.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Monoton-Regular.ttf" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Assets\Monoton-Regular.ttf')" />
+    <Content Include="Assets\OFL.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Assets\OFL.txt')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="SmokeClock\**" />
+    <Compile Remove="_tmp\**" />
+    <Page Remove="_tmp\**" />
+  </ItemGroup>
+
+  <!-- Spout.NETCore 2.7.17 no siempre trae la Spout.dll nativa (x64). Si falta tras compilar, se copia de nativo\Spout.dll
+       (la de la versión 2.7.17 del Spout SDK oficial, BSD). Ver README. -->
+  <Target Name="CopySpoutNative" AfterTargets="Build">
+    <Copy Condition="Exists('$(MSBuildProjectDirectory)\nativo\Spout.dll') AND !Exists('$(OutputPath)Spout.dll')" SourceFiles="$(MSBuildProjectDirectory)\nativo\Spout.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Warning Condition="!Exists('$(MSBuildProjectDirectory)\nativo\Spout.dll') AND !Exists('$(OutputPath)Spout.dll')" Text="Falta Spout.dll (x64): copia la del Spout SDK 2.7.17 en la carpeta nativo. Sin ella no hay salida Spout." />
+  </Target>
 
 </Project>

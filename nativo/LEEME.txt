@@ -1,0 +1,2 @@
+Aqui va Spout.dll (x64), del Spout SDK oficial 2.7.17: https://github.com/leadedge/Spout2/releases
+Solo hace falta si al compilar sale el aviso de que falta. No se sube al repositorio.
